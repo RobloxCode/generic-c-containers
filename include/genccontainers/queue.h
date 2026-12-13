@@ -223,9 +223,18 @@
     }                                                                              \
                                                                                    \
     /* Checks if a queue contains any items */                                     \
-    static inline bool Name##_is_empty(const Name *q)                                    \
+    static inline bool Name##_is_empty(const Name *q)                              \
     {                                                                              \
         return q->len == 0;                                                        \
+    }                                                                              \
+                                                                                   \
+    /* Calls print_value on each element, from front to back. */                   \
+    static inline void Name##_print(const Name *q,                                 \
+                                    void (*print_value)(const T *))                \
+    {                                                                              \
+        for (size_t i = 0; i < q->len; ++i) {                                      \
+            print_value(&q->data[Name##_slot(q, i)]);                              \
+        }                                                                          \
     }
 
 #endif

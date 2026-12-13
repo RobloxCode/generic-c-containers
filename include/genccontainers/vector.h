@@ -63,8 +63,6 @@
 #define VEC_INITIAL_CAP 8
 #endif
 
-// TODO: add a VEC_LEN function
-
 /*
  * VEC_DEFINE - generate a vector type and its functions.
  *
@@ -283,6 +281,21 @@
     static inline void Name##_clear(Name *v)                                     \
     {                                                                            \
         v->len = 0;                                                              \
+    }                                                                            \
+                                                                                 \
+    /* Retrives the number of items in the vector */                             \
+    static inline size_t Name##_len(const Name *v)                               \
+    {                                                                            \
+        return v->len;                                                           \
+    }                                                                            \
+                                                                                 \
+    /* Calls print_value on each element, in index order. */                     \
+    static inline void Name##_print(const Name *v,                               \
+                                    void (*print_value)(const T *))              \
+    {                                                                            \
+        for (size_t i = 0; i < v->len; ++i) {                                    \
+            print_value(&v->data[i]);                                            \
+        }                                                                        \
     }
 
 #endif
