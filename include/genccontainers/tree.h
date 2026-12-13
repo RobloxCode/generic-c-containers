@@ -1,3 +1,52 @@
+/*
+ * tree.h - generic binary search tree (unbalanced) for C, built with macros.
+ *
+ * Quick Usage:
+ *     TREE_DEFINE(int, IntTree, IntNode)     (no trailing semicolon)
+ *
+ *     static int cmp_int(const int *a, const int *b)
+ *     {
+ *         return (*a > *b) - (*a < *b);
+ *     }
+ *
+ *     static void print_int(const int *a)
+ *     {
+ *         printf("%d", *a);
+ *     }
+ *
+ *     IntTree t;
+ *     IntTree_init(&t);
+ *     IntTree_insert(&t, 42, cmp_int);
+ *     int *found = IntTree_find(&t, 42, cmp_int);
+ *     IntTree_print_inorder(&t, print_int);
+ *     IntTree_deinit(&t);
+ *
+ * Notes:
+ *     - TreeName is the tree type and function prefix. NodeName is the node
+ *       type. Both must be unique.
+ *     - compare must return a negative value if a < b, zero if a == b and a
+ *       positive value if a > b. Pass the same ordering to every call on a
+ *       given tree.
+ *     - TreeName_insert returns TREE_INSERTED, TREE_DUPLICATE or
+ *       TREE_NO_MEMORY. On the last two the tree is left unchanged.
+ *     - TreeName_find returns a pointer to the stored value, or NULL if there
+ *       is none. The pointer is valid until TreeName_deinit. Do not change the
+ *       value in a way that affects its ordering.
+ *     - The number of values stored is in the len field.
+ *     - The print functions write to stdout, put ", " between values and end
+ *       with a newline. print_value should print only the value itself.
+ *     - T must be assignable. Function pointer types need a typedef first and
+ *       arrays must be wrapped in a struct.
+ *     - The tree never frees what the values point to.
+ *     - The tree does not rebalance. Inserting already sorted data makes it a
+ *       linked list, so insert and find become O(n), and the recursive print
+ *       and deinit functions may overflow the stack on large trees.
+ *     - Removing single values is not supported yet.
+ *     - Memory comes from malloc and free.
+ *     - Call TREE_DEFINE once per type per translation unit.
+ *     - Requires C99 or later.
+ */
+
 #ifndef GENCCONTAINERS_TREE_H
 #define GENCCONTAINERS_TREE_H
 
@@ -5,16 +54,6 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
-
-/* TODO: add better documentation like the one
- * from the my-vector implementation
- *
- * TODO: also add the print function and
- * make the user implement some sorta print-like
- * function, the print furnciton would just be a
- * wrapper around the user implemented function
- *
- * */
 
 /*
  * Tree insertion results.

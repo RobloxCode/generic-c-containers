@@ -1,7 +1,7 @@
 /*
- * my_vector.h - generic dynamic array (vector) for C, built with macros.
+ * vector.h - generic dynamic array (vector) for C, built with macros.
  *
- * Usage:
+ * Quick Usage:
  *     VEC_DEFINE(int, IntVec)     (no trailing semicolon)
  *     VEC_DEFINE(char *, StrVec)
  *

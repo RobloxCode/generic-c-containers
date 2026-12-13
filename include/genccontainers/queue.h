@@ -1,7 +1,7 @@
 /*
- * my_queue.h - generic FIFO queue (growable ring buffer) for C, built with macros.
+ * queue.h - generic FIFO queue (growable ring buffer) for C, built with macros.
  *
- * Usage:
+ * Quick Usage:
  *     QUEUE_DEFINE(int, IntQueue)     (no trailing semicolon)
  *
  *     IntQueue q;
