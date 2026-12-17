@@ -28,8 +28,8 @@
  *   - All allocation functions return NULL on failure (out of memory,
  *     size overflow, or invalid alignment).
  */
-#ifndef ARENA_H
-#define ARENA_H
+#ifndef GENCCONTAINERS_ARENA_H
+#define GENCCONTAINERS_ARENA_H
 
 #include <stdalign.h>
 #include <stddef.h>
